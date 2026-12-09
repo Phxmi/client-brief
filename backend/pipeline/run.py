@@ -4,7 +4,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
-from . import config, prompts
+from . import config, prompts, usage
 from .llm import call_structured
 from .schemas import (
     ArticleAnalysis,
@@ -155,6 +155,7 @@ def draft_statement(item: dict, docs_by_id: dict) -> DraftStatement:
 
 
 def run() -> dict:
+    usage.reset()
     docs = load_docs()
     docs_by_id = {d["id"]: d for d in docs}
     as_of = max(datetime.fromisoformat(d["published_at"]) for d in docs)
@@ -223,5 +224,6 @@ def run() -> dict:
         "top_alert": top,
         "other_news": others,
         "filtered_out": filtered_out,
+        "usage": usage.summary(config.MODEL),
         "articles": article_rows,
     }

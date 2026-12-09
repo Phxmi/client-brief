@@ -52,6 +52,22 @@ def main() -> None:
     print("\n== FILTERED OUT (not about the client) ==")
     for f in brief["filtered_out"]:
         print(f"  {f['article_ids']} {f['headline']} -> {f['reason']}")
+
+    u = brief["usage"]
+    print(f"\n== COST ({u['model']}) ==")
+    if not u["price_known"]:
+        print("  No pricing configured for this model: add it to PRICING_PER_MTOK in config.py. Showing tokens only.")
+    for stage, s in {**u["by_stage"], "TOTAL": u["total"]}.items():
+        print(
+            f"  {stage:18} calls {s['calls']:3} (cached {s['cached_calls']:3}) "
+            f"in {s['input_tokens']:7} out {s['output_tokens']:6}  ${s['cost_usd']:.4f}"
+        )
+    print(f"  Billed this run: ${u['billed_this_run_usd']:.4f}")
+    if u["calls_without_usage"]:
+        print(
+            f"  {u['calls_without_usage']} cached calls have no recorded usage (cached before tracking), "
+            "so the total is understated. Delete data/cache to get a full figure."
+        )
     print(f"\nFull output: {out}")
 
 

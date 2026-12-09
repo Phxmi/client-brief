@@ -15,6 +15,11 @@ CLIENT_DESCRIPTION = (
 MODEL = os.getenv("ANTHROPIC_MODEL")
 MAX_WORKERS = int(os.getenv("PIPELINE_WORKERS", "6"))
 PROMPT_VERSION = "v2"
+PRICING_PER_MTOK = {
+    "claude-haiku-5-5": {"input": 0.10, "output": 0.50, "long_input": 0.50, "long_output": 2.50},
+    "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "long_input": 2.00, "long_output": 10.00},
+}
+LONG_CONTEXT_THRESHOLD = 100_000
 
 DATA_DIR = ROOT / "data"
 ARTICLES_PATH = DATA_DIR / "articles.json"
