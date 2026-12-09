@@ -5,6 +5,9 @@ An AI morning news brief for communications account executives. It reads news ar
 - **Backend:** Python, FastAPI, Anthropic API
 - **Front end:** React, Vite, TypeScript
 - **Storage:** none. The pipeline writes `data/output/brief.json` and the API serves it.
+- **AI model used:** Claude Haiku 5.5 due to its speed, low cost and capabilities in handling high-volume, straightforward tasks.
+- **Cost per run estimation:** RM0.16
+- **What would I build next with one more week:** I would develop an AI Model Evaluation Matrix to systematically evaluate and compare different LLMs for the article summarization task. The evaluation would focus on three key dimensions: accuracy, response speed, and API cost. This would help identify the most suitable model by balancing summary quality, processing efficiency, and operational costs, ensuring the system uses an LLM that is both effective and cost-efficient.
 
 ## Requirements
 
